@@ -1,6 +1,8 @@
 /* eslint-disable no-useless-assignment */
 import Ground from "./Ground";
 import Butterfly from "./ButterflyObject/Butterfly";
+import Grassfield from "./Grassfield";
+import { useEffect, useRef } from "react";
 
 /* function ButterflyGenerator() {
   for (let i = 0; i < results; i++) {
@@ -9,6 +11,12 @@ import Butterfly from "./ButterflyObject/Butterfly";
 } */
 
 function Biome() {
+  const groundRef = useRef();
+
+  useEffect(() => {
+    console.log(groundRef.current.geometry.attributes);
+  });
+
   return (
     <>
       <Butterfly />
@@ -22,7 +30,7 @@ function Biome() {
       <Butterfly />
       <Butterfly />
 
-      <Ground></Ground>
+      <Grassfield ref={groundRef} />
     </>
   );
 }
