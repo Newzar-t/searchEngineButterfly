@@ -1,6 +1,8 @@
 import gVertexShader from "/src/assets/environment/gVertexShader.glsl";
 import gFragmentShader from "/src/assets/environment/gFragmentShader.glsl";
 import * as THREE from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useRef } from "react";
 
 function randomBetween(min, max) {
   return Math.random() * (max - min) + min;
@@ -8,16 +10,16 @@ function randomBetween(min, max) {
 
 export default function Grassfield(props) {
   const parameter = {
-    count: 15000,
-    areaWidth: 3,
-    areaLength: 3,
+    count: 20000,
+    areaWidth: 10,
+    areaLength: 10,
     darknessRandomRange: [0.7, 1.0],
-    heightRandomRange: [0.9, 1.0],
+    heightRandomRange: [0.6, 1.0],
     speedRandomRange: [0.0, 1.0],
     strengthRandomRange: [0.1, 0.2],
-    bladeThickness: 0.5,
-    maxHeightFactor: 0.1,
-    color: "#00ff2a",
+    bladeThickness: 0.35,
+    maxHeightFactor: 0.3,
+    color: "#1b9c31",
   };
 
   const size = {
@@ -70,46 +72,59 @@ export default function Grassfield(props) {
     );
   }
 
+  const materialRef = useRef();
+
+  useFrame((state) => {
+    materialRef.current.uniforms.uTime.value += 0.05;
+  });
+
   return (
-    <points ref={props.ref} position={[0,-1,0]}>
-      <bufferGeometry attributes={{}}>
-        <bufferAttribute
-          name="positions"
-          attach="attributes-position"
-          args={[positions, 3]}
+    <>
+      <points ref={props.ref} position={[0, -1, 0]}>
+        <bufferGeometry attributes={{}}>
+          <bufferAttribute
+            name="positions"
+            attach="attributes-position"
+            args={[positions, 3]}
+          />
+          <bufferAttribute
+            name="darknessRandomness"
+            attach="attributes-darknessRandomness"
+            args={[darknessRandomness, 1]}
+          />
+          <bufferAttribute
+            name="heightRandomness"
+            attach="attributes-heightRandomness"
+            args={[heightRandomness, 1]}
+          />
+          <bufferAttribute
+            name="speedRandomness"
+            attach="attributes-speedRandomness"
+            args={[speedRandomness, 1]}
+          />
+          <bufferAttribute
+            name="strengthRandomness"
+            attach="attributes-strengthRandomness"
+            args={[strengthRandomness, 1]}
+          />
+        </bufferGeometry>
+        <shaderMaterial
+          ref={materialRef}
+          uniforms={{
+            uSize: { value: parameter.maxHeightFactor },
+            uResolution: { value: size.resolution },
+            uColor: { value: new THREE.Color(parameter.color) },
+            uThickness: { value: parameter.bladeThickness },
+            uTime: { value: 0 },
+          }}
+          vertexShader={gVertexShader}
+          fragmentShader={gFragmentShader}
         />
-        <bufferAttribute
-          name="darknessRandomness"
-          attach="attributes-darknessRandomness"
-          args={[darknessRandomness, 1]}
-        />
-        <bufferAttribute
-          name="heightRandomness"
-          attach="attributes-heightRandomness"
-          args={[heightRandomness, 1]}
-        />
-        <bufferAttribute
-          name="speedRandomness"
-          attach="attributes-speedRandomness"
-          args={[speedRandomness, 1]}
-        />
-        <bufferAttribute
-          name="strengthRandomness"
-          attach="attributes-strengthRandomness"
-          args={[strengthRandomness, 1]}
-        />
-      </bufferGeometry>
-      <shaderMaterial
-        uniforms={{
-          uSize: { value: parameter.maxHeightFactor },
-          uResolution: { value: size.resolution },
-          uColor: { value: new THREE.Color(parameter.color) },
-          uThickness: { value: parameter.bladeThickness },
-          uTime: { value: 0 },
-        }}
-        vertexShader={gVertexShader}
-        fragmentShader={gFragmentShader}
-      />
-    </points>
+      </points>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -2, 0]} scale={100}>
+        <planeGeometry args={[1, 1, 32, 32]} />
+        <meshBasicMaterial color={"#107510"} side={THREE.DoubleSide} />
+      </mesh>
+    </>
   );
 }

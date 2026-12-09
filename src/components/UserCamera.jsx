@@ -27,8 +27,8 @@ export default function UserCamera() {
       ref={userCamera}
       fov={120}
       aspect={window.innerWidth / window.innerHeight}
-      near={2}
-      far={50}
+      near={0.5}
+      far={45}
       position={[0, 1, 0]}
     >
       <OrbitControls

@@ -12,7 +12,7 @@ export default function SceneEnvironment() {
     <>
       <SetLights />
       <fog attach="fog" args={["#cafaff", 70, 100]} />
-      <Environment background={true} preset="sunset" />
+      <Environment colorSpace="white" preset="sunset" />
     </>
   );
 }

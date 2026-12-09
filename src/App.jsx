@@ -8,20 +8,15 @@ import Grassfield from "./components/Grassfield";
 import { useEffect, useRef } from "react";
 
 function App() {
-  const groundRef = useRef();
-
-  useEffect(() => {
-    console.log(groundRef);
-  }, []);
 
   return (
     <>
       <SearchEngine />
-      <Canvas color="#fffffff">
+      <Canvas>
         <UserCamera></UserCamera>
-        {/*         <ambientLight intensity={6} color={0xffffff} />
-        <Biome /> <SceneEnvironment /> */}
-        <Grassfield ref={groundRef} />
+              <ambientLight intensity={6} color={0xffffff} />
+        <Biome /> <SceneEnvironment />
+
       </Canvas>
     </>
   );
