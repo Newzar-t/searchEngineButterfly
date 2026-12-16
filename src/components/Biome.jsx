@@ -1,5 +1,4 @@
 /* eslint-disable no-useless-assignment */
-import Ground from "./Ground";
 import Butterfly from "./ButterflyObject/Butterfly";
 import Grassfield from "./Grassfield";
 import { useEffect, useRef } from "react";
