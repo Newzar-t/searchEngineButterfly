@@ -1,2 +1,6 @@
-let results = [];
+
+const results = {
+  value: [],
+};
+
 export { results };

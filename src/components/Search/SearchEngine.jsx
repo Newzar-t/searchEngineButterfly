@@ -1,4 +1,4 @@
-import {  useState } from "react";
+import { useState } from "react";
 import Dropdown from "./Dropdown";
 import { results } from "./GetResults";
 
@@ -73,9 +73,11 @@ function SearchEngine() {
           item.habitats.includes(globalQuery.queryHabitats),
       ),
     );
-
-    console.log(searchResults);
-    results.prop = searchResults;
+    if (searchResults.length > 0) {
+      results.value.length = 0;
+      searchResults.map((b) => results.value.push(b));
+      console.log(results.value);
+    }
 
     return searchResults;
   };

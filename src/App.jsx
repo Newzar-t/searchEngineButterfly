@@ -7,7 +7,6 @@ import SceneEnvironment from "./components/SceneEnvironment";
 import { results } from "./components/Search/GetResults";
 
 function App() {
-  console.log(results);
   return (
     <>
       <SearchEngine />
