@@ -1,5 +1,6 @@
-import { useState } from "react";
+import {  useState } from "react";
 import Dropdown from "./Dropdown";
+import { results } from "./GetResults";
 
 function SearchEngine() {
   const [datas, setDatas] = useState([]);
@@ -52,7 +53,6 @@ function SearchEngine() {
 
   const HandleSubmit = (event) => {
     event.preventDefault();
-    event.preventDefault();
     searchRequest();
     const form = event.target;
     const formData = new FormData(form);
@@ -75,6 +75,7 @@ function SearchEngine() {
     );
 
     console.log(searchResults);
+    results.prop = searchResults;
 
     return searchResults;
   };

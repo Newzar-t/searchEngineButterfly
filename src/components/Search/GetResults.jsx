@@ -1,0 +1,2 @@
+let results = [];
+export { results };

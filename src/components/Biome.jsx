@@ -1,29 +1,23 @@
-/* eslint-disable no-useless-assignment */
 import Butterfly from "./ButterflyObject/Butterfly";
+import { Model } from "./SceneEnvironnement/Mountain";
 import Grassfield from "./Grassfield";
+import { results } from "./Search/GetResults";
 import { useEffect, useRef } from "react";
+
+function ButterflyGenerator(props) {
+  for (let i = 0; i < 5; i++) {
+    return <Butterfly />;
+  }
+}
 
 function Biome() {
   const groundRef = useRef();
-
-  useEffect(() => {
-    console.log(groundRef.current.geometry.attributes);
-  });
-
+  const butterflyGeneratorRef = useRef();
   return (
     <>
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-      <Butterfly />
-
+      <ButterflyGenerator ref={butterflyGeneratorRef} />
       <Grassfield ref={groundRef} />
+      <Model></Model>
     </>
   );
 }

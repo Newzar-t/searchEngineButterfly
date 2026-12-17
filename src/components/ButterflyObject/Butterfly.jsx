@@ -1,6 +1,6 @@
 import ModelButterfly from "./ModelButterfly";
 import trajectories from "./trajectory";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -43,19 +43,25 @@ export default function Butterfly() {
   }, []);
 
   const handleClick = (event) => {
-    const obj = event.object;
-    console.log(obj);
+    const obj = event.target;
   };
 
   return (
-    <group>
-      <ModelButterfly ref={butterflyRef} handleClick={handleClick} />
+    <>
+      <ModelButterfly
+        ref={butterflyRef}
+        handleClick={handleClick}
+        color="purple"
+        emissive="blue"
+        glow="ivory"
+        amount={25}
+      />
       <catmullRomCurve3
         ref={trajectoryRef}
         points={trajectories[getRandomInt(trajectories.length)]}
         closed={true}
         args={[{ color: 0xff0000 }]}
       ></catmullRomCurve3>
-    </group>
+    </>
   );
 }

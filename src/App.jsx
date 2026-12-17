@@ -1,22 +1,24 @@
 import "./App.css";
 import { Canvas } from "@react-three/fiber";
 import Biome from "./components/Biome";
-import SearchEngine from "./components/SearchEngine";
+import SearchEngine from "./components/Search/SearchEngine";
 import UserCamera from "./components/UserCamera";
 import SceneEnvironment from "./components/SceneEnvironment";
-import Grassfield from "./components/Grassfield";
-import { useEffect, useRef } from "react";
+import { results } from "./components/Search/GetResults";
 
 function App() {
-
+  console.log(results);
   return (
     <>
       <SearchEngine />
-      <Canvas>
+      <Canvas gl={{ antialias: true }}>
+        <color attach="background" args={[0xc296ff]} />
+        <fog attach="fog" color="#ffffff" near={3} far={50} />
+        <ambientLight intensity={6} color="#ffffff" position={[0, 5, 0]} />
+        <directionalLight intensity={5} color={0xd6b8ff} position={[0, 3, 0]} />
+        <SceneEnvironment> </SceneEnvironment>
         <UserCamera></UserCamera>
-              <ambientLight intensity={6} color={0xffffff} />
-        <Biome /> <SceneEnvironment />
-
+        <Biome />
       </Canvas>
     </>
   );

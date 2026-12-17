@@ -1,7 +1,7 @@
 import gVertexShader from "/src/assets/environment/gVertexShader.glsl";
 import gFragmentShader from "/src/assets/environment/gFragmentShader.glsl";
 import * as THREE from "three";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 
 function randomBetween(min, max) {
@@ -10,9 +10,9 @@ function randomBetween(min, max) {
 
 export default function Grassfield(props) {
   const parameter = {
-    count: 20000,
-    areaWidth: 10,
-    areaLength: 10,
+    count: 40000,
+    areaWidth: 15,
+    areaLength: 15,
     darknessRandomRange: [0.7, 1.0],
     heightRandomRange: [0.6, 1.0],
     speedRandomRange: [0.0, 1.0],
@@ -121,9 +121,9 @@ export default function Grassfield(props) {
           fragmentShader={gFragmentShader}
         />
       </points>
-      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -2, 0]} scale={100}>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -2, 0]} scale={2}>
         <planeGeometry args={[1, 1, 32, 32]} />
-        <meshBasicMaterial color={"#107510"} side={THREE.DoubleSide} />
+        <meshBasicMaterial color={"#1f5f1f"} side={THREE.DoubleSide} />
       </mesh>
     </>
   );
