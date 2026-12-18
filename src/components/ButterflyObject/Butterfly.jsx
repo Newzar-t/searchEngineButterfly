@@ -1,13 +1,9 @@
 import ModelButterfly from "./Models/ModelButterflyDay";
 import ModelButterflyNight from "./Models/ModelButterflyNight";
-import trajectories from "./trajectory";
 import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-
-function getRandomInt(max) {
-  return Math.floor(Math.random() * max);
-}
+import trajectories from "./trajectory";
 
 function wingMovement(obj, mixer) {
   const animClips = [...obj.current.animations];
@@ -28,28 +24,24 @@ function animateMovement(obj, path, time) {
   movement();
 }
 
-export default function Butterfly() {
+export default function Butterfly(handleClick, butterflyIndex) {
   const mixer = new THREE.AnimationMixer();
   const butterflyRef = useRef();
-  const trajectoryRef = useRef();
+  const curveRef = useRef();
 
   useFrame(({ clock }) => {
     const time = clock.elapsedTime;
     mixer.update(1 / 60);
-    animateMovement(butterflyRef, trajectoryRef, time);
+    animateMovement(butterflyRef, curveRef, time);
   });
 
   useEffect(() => {
     wingMovement(butterflyRef, mixer);
   }, []);
 
-  const handleClick = (event) => {
-    const obj = event.target;
-  };
-
   return (
     <>
-      <ModelButterflyNight
+      <ModelButterfly
         ref={butterflyRef}
         handleClick={handleClick}
         color="purple"
@@ -58,8 +50,8 @@ export default function Butterfly() {
         amount={25}
       />
       <catmullRomCurve3
-        ref={trajectoryRef}
-        points={trajectories[getRandomInt(trajectories.length)]}
+        ref={curveRef}
+        points={trajectories[10]}
         closed={true}
         args={[{ color: 0xff0000 }]}
       ></catmullRomCurve3>

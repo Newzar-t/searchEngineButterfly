@@ -1,38 +1,41 @@
 import Butterfly from "../ButterflyObject/Butterfly";
+import trajectories from "../ButterflyObject/trajectory.js";
 import BiomeManager from "./BiomeManager";
 import { Model } from "../SceneEnvironnement/Mountain";
 import Grassfield from "../SceneEnvironnement/Grassfield";
-import { results } from "../Search/GetResults";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useEffect } from "react";
+import useButterflys from "../Search/GetResults";
 
-function ButterflyGenerator(props) {
-  const data = props.data;
+function ButterflyGenerator() {
+  const butterflysRequested = useButterflys(
+    (state) => state.butterflysRequested,
+  );
+
+  useEffect(() => {
+    console.log(butterflysRequested);
+  }, [butterflysRequested]);
+
   return (
     <group>
-      {data.map((value, key) => (
-        <Butterfly key={key} />
+      {butterflysRequested.map((name, index) => (
+        <Butterfly
+          key={index}
+          handleClick={() => console.log("click !")}
+          butterflyIndex={index + 1}
+        />
       ))}
     </group>
   );
 }
 
-const testResults = [
-  { obj: "1" },
-  { obj: "2" },
-  { obj: "1" },
-  { obj: "3" },
-  { obj: "3" },
-  { obj: "3" },
-];
-
-function Biome(props) {
+function Biome() {
   const groundRef = useRef();
   const butterflyGeneratorRef = useRef();
 
   return (
     <>
       <BiomeManager></BiomeManager>
-      <ButterflyGenerator ref={butterflyGeneratorRef} data={testResults} />
+      <ButterflyGenerator ref={butterflyGeneratorRef} />
       <Grassfield ref={groundRef} />
       <Model></Model>
     </>

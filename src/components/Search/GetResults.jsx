@@ -1,8 +1,15 @@
-const requestParams = {
-  butterflyType: "",
-  placeType: "",
-  environmentType: "",
-};
-const results = [];
+import { create } from "zustand";
 
-export { results, requestParams };
+const useButterflys = create((set) => ({
+  butterflys: 0,
+  butterflysInfos: [],
+  butterflysRequested: [],
+  trajectoriesRequested: [],
+  increaseButterflys: () =>
+    set((state) => ({ butterflys: state.butterflysRequested.length })),
+  setButterflysRequested: (newArray) => {
+    set((state) => ({ butterflysRequested: newArray }));
+  },
+}));
+
+export default useButterflys;
