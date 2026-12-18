@@ -78,7 +78,7 @@ function Glow({ color, scale = 0.5, near = -2, far = 1.4 }) {
   );
 } */
 
-export default function ModelButterfly({
+export default function ModelButterflyNight({
   size = 1,
   amount = 50,
   color = "white",
@@ -86,63 +86,58 @@ export default function ModelButterfly({
   emissive,
   ...props
 }) {
-  const model = useGLTF("/src/assets/butterflymodels/butterflyPrototype.glb");
+  const model = useGLTF("/src/assets/butterflymodels/papillon-nuit-1.glb");
 
   return (
-    <group
-      {...props}
-      onClick={props.handleClick}
-      name="Scene"
-      animations={model.animations}
-    >
-      <mesh
-        name="body"
-        castShadow
-        receiveShadow
-        geometry={model.nodes.body.geometry}
-        position={[0, 0, 0.056]}
-        rotation={[Math.PI / 2, -Math.PI / 2, 0]}
-        scale={0.074}
-      >
-        <meshPhysicalMaterial
-          side={THREE.DoubleSide}
-          roughness={0.5}
-          color={color}
-        ></meshPhysicalMaterial>
-      </mesh>
-
-      <mesh
-        name="leftWing"
-        castShadow
-        receiveShadow
-        geometry={model.nodes.leftWing.geometry}
-        rotation={[0, 0, -0.027]}
-        scale={0.074}
-      >
-        <meshPhysicalMaterial
-          side={THREE.DoubleSide}
-          roughness={0.5}
-          color={color}
-        ></meshPhysicalMaterial>
-      </mesh>
-      <mesh
-        name="rightWing"
-        castShadow
-        receiveShadow
-        geometry={model.nodes.rightWing.geometry}
-        rotation={[0, 0, 0.027]}
-        scale={0.074}
-      >
-        <meshPhysicalMaterial
-          side={THREE.DoubleSide}
-          roughness={0.5}
-          color={color}
-        ></meshPhysicalMaterial>
-      </mesh>
-      <Glow color={color || glow || emissive} near={-25} scale={size * 1.2} />
-      <Sparkles count={amount} scale={size * 2.05} size={6} speed={0.01} />
+    <group {...props} dispose={null} animations={model.animations}>
+      <group name="Scene">
+        <mesh
+          name="body"
+          castShadow
+          receiveShadow
+          geometry={model.nodes.body.geometry}
+          material={model.nodes.body.material}
+          position={[0.006, 0, 0]}
+          rotation={[Math.PI / 2, -Math.PI / 2, 0]}
+        />
+        <mesh
+          name="left_antenna"
+          castShadow
+          receiveShadow
+          geometry={model.nodes.left_antenna.geometry}
+          material={model.nodes.left_antenna.material}
+          position={[-0.035, 0, 0.01]}
+          rotation={[-Math.PI / 2, 0, Math.PI]}
+        />
+        <mesh
+          name="left_wing"
+          castShadow
+          receiveShadow
+          geometry={model.nodes.left_wing.geometry}
+          material={model.nodes.left_wing.material}
+          position={[0.006, 0, 0]}
+          rotation={[0, 0, 0.059]}
+        />
+        <mesh
+          name="right_antenna"
+          castShadow
+          receiveShadow
+          geometry={model.nodes.right_antenna.geometry}
+          material={model.nodes.right_antenna.material}
+          position={[0.044, 0, 0.021]}
+          rotation={[Math.PI / 2, 0, 0]}
+        />
+        <mesh
+          name="right_wing"
+          castShadow
+          receiveShadow
+          geometry={model.nodes.right_wing.geometry}
+          material={model.nodes.right_wing.material}
+          rotation={[-Math.PI / 2, -1.511, Math.PI]}
+        />
+      </group>
     </group>
   );
 }
 
-useGLTF.preload("/src/assets/butterflymodels/butterflyPrototype.glb");
+useGLTF.preload("/src/assets/butterflymodels/papillon-nuit-1.glb");

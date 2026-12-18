@@ -1,89 +1,96 @@
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Dropdown from "./Dropdown";
-import { results } from "./GetResults";
+import { results, requestParams } from "./GetResults";
+
+const places = [
+  { name: "Europe" },
+  { name: "Asia" },
+  { name: "Africa" },
+  { name: "North America" },
+  { name: "South America" },
+  { name: "Oceania" },
+];
+
+const families = [
+  { name: "Papilionidae" },
+  { name: "Pieridae" },
+  { name: "Nymphalidae" },
+  { name: "Lycaenidae" },
+  { name: "Riodinidae" },
+  { name: "Hesperiidae" },
+  { name: "Saturniidae" },
+  { name: "Sphingidae" },
+  { name: "Erebidae" },
+  { name: "Geometridae" },
+  { name: "Noctuidae" },
+  { name: "Lasiocampidae" },
+];
+
+const habitats = [
+  { name: "meadow" },
+  { name: "dry grassland" },
+  { name: "forest" },
+  { name: "forest edge" },
+  { name: "wetland" },
+  { name: "mountain" },
+  { name: "garden" },
+  { name: "tropical forest" },
+];
 
 function SearchEngine() {
   const [datas, setDatas] = useState([]);
-  const [searchResults, setSearchResults] = useState([]);
+  const [newRequest, setNewRequest] = useState([]);
+  const requestForm = useRef();
 
-  async function searchRequest() {
-    try {
-      const res = await fetch("../src/butterfly.json");
-      const datas = await res.json();
-      setDatas(datas);
-    } catch (err) {
-      console.error(err);
-    }
-  }
-
-  const places = [
-    { name: "Europe" },
-    { name: "Asia" },
-    { name: "Africa" },
-    { name: "North America" },
-    { name: "South America" },
-    { name: "Oceania" },
-  ];
-
-  const families = [
-    { name: "Papilionidae" },
-    { name: "Pieridae" },
-    { name: "Nymphalidae" },
-    { name: "Lycaenidae" },
-    { name: "Riodinidae" },
-    { name: "Hesperiidae" },
-    { name: "Saturniidae" },
-    { name: "Sphingidae" },
-    { name: "Erebidae" },
-    { name: "Geometridae" },
-    { name: "Noctuidae" },
-    { name: "Lasiocampidae" },
-  ];
-
-  const habitats = [
-    { name: "meadow" },
-    { name: "dry grassland" },
-    { name: "forest" },
-    { name: "forest edge" },
-    { name: "wetland" },
-    { name: "mountain" },
-    { name: "garden" },
-    { name: "tropical forest" },
-  ];
-
-  const HandleSubmit = (event) => {
-    event.preventDefault();
-    searchRequest();
-    const form = event.target;
-    const formData = new FormData(form);
-    const queryPlaces = formData.get("queryPlaces");
-    const queryFamilies = formData.get("queryFamilies");
-    const queryHabitats = formData.get("queryHabitats");
-    const globalQuery = {
-      queryPlaces,
-      queryFamilies,
-      queryHabitats,
-    };
-
-    setSearchResults(
-      datas.filter(
-        (item) =>
-          item.places.includes(globalQuery.queryPlaces) &&
-          item.families.includes(globalQuery.queryFamilies) &&
-          item.habitats.includes(globalQuery.queryHabitats),
-      ),
-    );
-    if (searchResults.length > 0) {
-      results.value.length = 0;
-      searchResults.map((b) => results.value.push(b));
-      console.log(results.value);
+  useEffect(() => {
+    async function searchRequest() {
+      try {
+        const res = await fetch("../src/butterfly.json");
+        const bDatas = await res.json();
+        setDatas(bDatas);
+      } catch (err) {
+        console.error(err);
+      }
     }
 
-    return searchResults;
-  };
+    function HandleSubmit(event) {
+      event.preventDefault();
+      searchRequest();
+
+      const form = event.target;
+      const formData = new FormData(form);
+      const queryPlaces = formData.get("queryPlaces");
+      const queryFamilies = formData.get("queryFamilies");
+      const queryHabitats = formData.get("queryHabitats");
+      const globalQuery = {
+        queryPlaces,
+        queryFamilies,
+        queryHabitats,
+      };
+
+      setNewRequest(
+        datas.filter(
+          (item) =>
+            item.places.includes(globalQuery.queryPlaces) &&
+            item.families.includes(globalQuery.queryFamilies) &&
+            item.habitats.includes(globalQuery.queryHabitats),
+        ),
+      );
+      newRequest.forEach((butterfly) => {
+        results.push(butterfly);
+        requestParams.butterflyType = butterfly.families;
+        requestParams.environmentType = butterfly.places;
+        requestParams.environmentType = butterfly.habitats;
+      });
+    }
+
+    requestForm.current.addEventListener("submit", (event) => {
+      HandleSubmit(event);
+    });
+  }, []);
 
   return (
-    <form className="search-area" onSubmit={HandleSubmit}>
+    <form className="search-area" ref={requestForm}>
       <label htmlFor="species" name="species">
         families
       </label>

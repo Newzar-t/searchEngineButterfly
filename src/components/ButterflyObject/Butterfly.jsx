@@ -1,4 +1,5 @@
-import ModelButterfly from "./ModelButterfly";
+import ModelButterfly from "./Models/ModelButterflyDay";
+import ModelButterflyNight from "./Models/ModelButterflyNight";
 import trajectories from "./trajectory";
 import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -18,7 +19,7 @@ function wingMovement(obj, mixer) {
 
 function animateMovement(obj, path, time) {
   const movement = () => {
-    let progression = Math.min((time / 10) % 1);
+    let progression = Math.min(1 - ((time / 10) % 1));
     let position = path.current.getPointAt(progression);
     let t = path.current.getTangent(progression).normalize();
     obj.current.position.copy(position);
@@ -48,7 +49,7 @@ export default function Butterfly() {
 
   return (
     <>
-      <ModelButterfly
+      <ModelButterflyNight
         ref={butterflyRef}
         handleClick={handleClick}
         color="purple"

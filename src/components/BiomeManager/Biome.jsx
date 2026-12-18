@@ -1,12 +1,12 @@
-import Butterfly from "./ButterflyObject/Butterfly";
-import { Model } from "./SceneEnvironnement/Mountain";
-import Grassfield from "./Grassfield";
-import { results } from "./Search/GetResults";
+import Butterfly from "../ButterflyObject/Butterfly";
+import BiomeManager from "./BiomeManager";
+import { Model } from "../SceneEnvironnement/Mountain";
+import Grassfield from "../SceneEnvironnement/Grassfield";
+import { results } from "../Search/GetResults";
 import { useEffect, useRef, useState } from "react";
 
 function ButterflyGenerator(props) {
   const data = props.data;
-
   return (
     <group>
       {data.map((value, key) => (
@@ -28,17 +28,11 @@ const testResults = [
 function Biome(props) {
   const groundRef = useRef();
   const butterflyGeneratorRef = useRef();
-  const butterflyDatas = useRef(results.value);
-  const [butterflys, setButterflys] = useState([results.value]);
-
-  useEffect(() => {
-    setButterflys(results.value);
-    console.log(butterflys);
-  }, [butterflys]);
 
   return (
     <>
-      <ButterflyGenerator ref={butterflyGeneratorRef} data={butterflys} />
+      <BiomeManager></BiomeManager>
+      <ButterflyGenerator ref={butterflyGeneratorRef} data={testResults} />
       <Grassfield ref={groundRef} />
       <Model></Model>
     </>

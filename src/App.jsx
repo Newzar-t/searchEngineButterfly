@@ -1,9 +1,9 @@
 import "./App.css";
 import { Canvas } from "@react-three/fiber";
-import Biome from "./components/Biome";
+import Biome from "./components/BiomeManager/Biome";
 import SearchEngine from "./components/Search/SearchEngine";
 import UserCamera from "./components/UserCamera";
-import SceneEnvironment from "./components/SceneEnvironment";
+import SceneEnvironment from "./components/SceneEnvironnement/SceneEnvironment";
 import { results } from "./components/Search/GetResults";
 
 function App() {

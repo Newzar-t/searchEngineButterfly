@@ -1,6 +1,8 @@
-
-const results = {
-  value: [],
+const requestParams = {
+  butterflyType: "",
+  placeType: "",
+  environmentType: "",
 };
+const results = [];
 
-export { results };
+export { results, requestParams };
