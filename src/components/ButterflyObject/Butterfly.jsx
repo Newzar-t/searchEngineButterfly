@@ -24,7 +24,7 @@ function animateMovement(obj, path, time) {
   movement();
 }
 
-export default function Butterfly(handleClick, butterflyIndex) {
+export default function Butterfly({ handleClick, butterflyIndex }) {
   const mixer = new THREE.AnimationMixer();
   const butterflyRef = useRef();
   const curveRef = useRef();
@@ -37,6 +37,7 @@ export default function Butterfly(handleClick, butterflyIndex) {
 
   useEffect(() => {
     wingMovement(butterflyRef, mixer);
+    console.log(butterflyIndex, typeof butterflyIndex);
   }, []);
 
   return (
@@ -51,7 +52,7 @@ export default function Butterfly(handleClick, butterflyIndex) {
       />
       <catmullRomCurve3
         ref={curveRef}
-        points={trajectories[10]}
+        points={trajectories[butterflyIndex]}
         closed={true}
         args={[{ color: 0xff0000 }]}
       ></catmullRomCurve3>

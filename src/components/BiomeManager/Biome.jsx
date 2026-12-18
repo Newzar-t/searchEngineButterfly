@@ -19,9 +19,9 @@ function ButterflyGenerator() {
     <group>
       {butterflysRequested.map((name, index) => (
         <Butterfly
-          key={index}
+          key={name}
           handleClick={() => console.log("click !")}
-          butterflyIndex={index + 1}
+          butterflyIndex={index}
         />
       ))}
     </group>
