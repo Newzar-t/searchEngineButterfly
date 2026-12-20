@@ -5,11 +5,10 @@ const useButterflys = create((set) => ({
   butterflysInfos: [],
   butterflysRequested: [],
   trajectoriesRequested: [],
-  increaseButterflys: () =>
-    set((state) => ({ butterflys: state.butterflysRequested.length })),
   setButterflysRequested: (newArray) => {
     set((state) => ({ butterflysRequested: newArray }));
   },
 }));
+
 
 export default useButterflys;

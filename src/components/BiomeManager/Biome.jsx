@@ -20,7 +20,7 @@ function ButterflyGenerator() {
       {butterflysRequested.map((name, index) => (
         <Butterfly
           key={index}
-          handleClick={() => console.log("click !")}
+          handleClick={() => console.log(name)}
           butterflyIndex={index}
         />
       ))}

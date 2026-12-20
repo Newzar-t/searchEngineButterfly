@@ -1,6 +1,7 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Dropdown from "./Dropdown";
 import useButterflys from "./GetResults";
+import GetUserRequest from "./GetUserRequest";
 
 const places = [
   { name: "Europe" },
@@ -40,8 +41,6 @@ const habitats = [
 function SearchEngine() {
   /*   const [newRequest, setNewRequest] = useState([]); */
   const butterflysInfos = useButterflys((state) => state.butterflysInfos);
-  const requestForm = useRef();
-
   const butterflysRequested = useButterflys(
     (state) => state.butterflysRequested,
   );
@@ -49,6 +48,10 @@ function SearchEngine() {
   const setButterflysRequested = useButterflys(
     (state) => state.setButterflysRequested,
   );
+
+  const setPlace = GetUserRequest((state) => state.setPlace);
+  const setFamily = GetUserRequest((state) => state.setFamily);
+  const setHabitat = GetUserRequest((state) => state.setHabitat);
 
   function HandleSubmit(event) {
     event.preventDefault();
@@ -72,13 +75,9 @@ function SearchEngine() {
       ),
     );
 
-    /*    newRequest.map((b) => {
-      if (butterflysRequested.includes(b)) {
-        return;
-      } else {
-        butterflysRequested.push(b);
-      }
-    }); */
+    setPlace(queryPlaces);
+    setFamily(queryFamilies);
+    setHabitat(queryHabitats);
   }
 
   useEffect(() => {
@@ -86,11 +85,7 @@ function SearchEngine() {
   }, [butterflysInfos, butterflysRequested]);
 
   return (
-    <form
-      className="search-area"
-      ref={requestForm}
-      onSubmit={(event) => HandleSubmit(event)}
-    >
+    <form className="search-area" onSubmit={(event) => HandleSubmit(event)}>
       <label htmlFor="species" name="species">
         families
       </label>
