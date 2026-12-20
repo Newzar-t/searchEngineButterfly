@@ -86,7 +86,7 @@ export default function ModelButterflyNight({
   emissive,
   ...props
 }) {
-  const model = useGLTF("/src/assets/butterflymodels/papillon-nuit-1.glb");
+  const model = useGLTF("/public/butterflymodels/papillon-nuit-1.glb");
 
   return (
     <group {...props} dispose={null} animations={model.animations}>
@@ -140,4 +140,4 @@ export default function ModelButterflyNight({
   );
 }
 
-useGLTF.preload("/src/assets/butterflymodels/papillon-nuit-1.glb");
+useGLTF.preload("/public/butterflymodels/papillon-nuit-1.glb");

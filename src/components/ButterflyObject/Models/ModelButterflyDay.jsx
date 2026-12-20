@@ -86,7 +86,7 @@ export default function ModelButterfly({
   emissive,
   ...props
 }) {
-  const model = useGLTF("/src/assets/butterflymodels/butterflyPrototype.glb");
+  const model = useGLTF("/public/butterflymodels/butterflyPrototype.glb");
 
   return (
     <group
@@ -146,4 +146,4 @@ export default function ModelButterfly({
   );
 }
 
-useGLTF.preload("/src/assets/butterflymodels/butterflyPrototype.glb");
+useGLTF.preload("/public/butterflymodels/butterflyPrototype.glb");

@@ -1,7 +1,7 @@
 import Butterfly from "../ButterflyObject/Butterfly";
 import trajectories from "../ButterflyObject/trajectory.js";
 import BiomeManager from "./BiomeManager";
-import { Model } from "../SceneEnvironnement/Mountain";
+import { Model } from "../SceneEnvironnement/Forest";
 import Grassfield from "../SceneEnvironnement/Grassfield";
 import { useRef, useEffect } from "react";
 import useButterflys from "../Search/GetResults";
@@ -19,7 +19,7 @@ function ButterflyGenerator() {
     <group>
       {butterflysRequested.map((name, index) => (
         <Butterfly
-          key={name}
+          key={index}
           handleClick={() => console.log("click !")}
           butterflyIndex={index}
         />
