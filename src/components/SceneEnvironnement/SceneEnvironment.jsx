@@ -24,7 +24,7 @@ export default function SceneEnvironment() {
 
   return (
     <>
-      <color ref={actualColor} attach="background" args={[0xbf5b47]} />
+      <color ref={actualColor} attach="background" args={["#5fb0df"]} />
       <fog attach="fog" color="#3f7cff" near={5} far={50} />
       <ambientLight intensity={20} color="#ffe293" position={[0, 10, 0]} />
       <directionalLight intensity={5} color={0xd6b8ff} position={[0, 3, 0]} />

@@ -92,7 +92,7 @@ export default function ModelButterfly({
     <group
       {...props}
       onClick={props.handleClick}
-      name="Scene"
+      name={props.butterflyName}
       animations={model.animations}
       rotateX={[Math.PI / 2]}
     >

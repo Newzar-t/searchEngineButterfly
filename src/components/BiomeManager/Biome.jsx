@@ -5,8 +5,27 @@ import { Model } from "../SceneEnvironnement/Forest";
 import Grassfield from "../SceneEnvironnement/Grassfield";
 import { useRef, useEffect } from "react";
 import useButterflys from "../Search/GetResults";
+import useClickedButterfly from "./SaveClickButterlfy.jsx";
 
-function ButterflyGenerator() {
+function ButterflyGenerator(camera) {
+  const butterflyRef = useRef();
+  const clickedButterfly = useClickedButterfly(
+    (state) => state.clickedButterfly,
+  );
+  const setClickedButterfly = useClickedButterfly(
+    (state) => state.setClickedButterfly,
+  );
+
+  const handleClick = (camera, event, butterflyID) => {
+    event.stopPropagation();
+    const target = event.intersections[0].eventObject;
+    if (target.isObject3D === true) {
+      butterflyID = target.butterflyName;
+      setClickedButterfly(target);
+      console.log(clickedButterfly);
+    }
+  };
+
   const butterflysRequested = useButterflys(
     (state) => state.butterflysRequested,
   );
@@ -19,8 +38,13 @@ function ButterflyGenerator() {
     <group>
       {butterflysRequested.map((name, index) => (
         <Butterfly
+          butterflyName={butterflysRequested[index].name}
+          ref={butterflyRef}
           key={index}
-          handleClick={() => console.log(name)}
+          handleClick={(event) => {
+            event.defaultPrevented = true;
+            handleClick(camera, event, butterflysRequested[index].name);
+          }}
           butterflyIndex={index}
         />
       ))}
@@ -28,16 +52,16 @@ function ButterflyGenerator() {
   );
 }
 
-function Biome() {
+function Biome({ camera, butterflyTargetCamera }) {
   const groundRef = useRef();
   const butterflyGeneratorRef = useRef();
 
   return (
     <>
       <BiomeManager></BiomeManager>
-      <ButterflyGenerator ref={butterflyGeneratorRef} />
+      <ButterflyGenerator ref={butterflyGeneratorRef} camera={camera} />
       <Grassfield ref={groundRef} />
-      <Model></Model>
+      {/*       <Model></Model> */}
     </>
   );
 }

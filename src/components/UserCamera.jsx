@@ -4,32 +4,34 @@ import {
   useHelper,
 } from "@react-three/drei";
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
+import useClickedButterfly from "./BiomeManager/SaveClickButterlfy";
 
 import { OrbitControls } from "@react-three/drei";
 
-const cameraTarget = new THREE.Vector3(8.1, 1.5, 0);
-const controlsTarget = new THREE.Vector3(8.1, 1.5, 0);
-
 export default function UserCamera() {
-  const userCamera = useRef();
   const controls = useRef();
-  useHelper(userCamera, THREE.CameraHelper);
+  const camera = useRef();
+  const clickedButterfly = useClickedButterfly(
+    (state) => state.clickedButterfly,
+  );
 
   useEffect(() => {
-    userCamera.current.lookAt(cameraTarget);
-    controls.current.target = controlsTarget;
-  }, []);
+    const targetPos = clickedButterfly.position;
+    console.log(targetPos);
+  }, [clickedButterfly]);
+
+  useFrame(() => {});
 
   return (
     <PerspectiveCamera
       makeDefault
-      ref={userCamera}
+      ref={camera}
       fov={120}
       aspect={window.innerWidth / window.innerHeight}
       near={0.5}
       far={40}
-      position={[0, 1, 0]}
+      position={[0, 0.5, 0]}
     >
       <OrbitControls
         ref={controls}

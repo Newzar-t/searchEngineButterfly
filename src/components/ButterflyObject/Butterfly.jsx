@@ -24,7 +24,11 @@ function animateMovement(obj, path, time) {
   movement();
 }
 
-export default function Butterfly({ handleClick, butterflyIndex }) {
+export default function Butterfly({
+  handleClick,
+  butterflyIndex,
+  butterflyName,
+}) {
   const mixer = new THREE.AnimationMixer();
   const butterflyRef = useRef();
   const curveRef = useRef();
@@ -49,6 +53,7 @@ export default function Butterfly({ handleClick, butterflyIndex }) {
         emissive="blue"
         glow="ivory"
         amount={25}
+        butterflyName={butterflyName}
       />
       <catmullRomCurve3
         ref={curveRef}
