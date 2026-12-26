@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import trajectories from "./trajectory";
+import useClickedButterfly from "../BiomeManager/SaveClickButterlfy";
 
 function wingMovement(obj, mixer) {
   const animClips = [...obj.current.animations];
@@ -32,17 +33,19 @@ export default function Butterfly({
   const mixer = new THREE.AnimationMixer();
   const butterflyRef = useRef();
   const curveRef = useRef();
+  const clickedButterfly = useClickedButterfly(
+    (state) => state.clickedButterfly,
+  );
 
   useFrame(({ clock }) => {
     const time = clock.elapsedTime;
-    mixer.update(1 / 60);
+    mixer.update((1 / 60) * 1.5);
     animateMovement(butterflyRef, curveRef, time);
   });
 
   useEffect(() => {
     wingMovement(butterflyRef, mixer);
-    console.log(butterflyIndex, typeof butterflyIndex);
-  }, []);
+  }, [clickedButterfly]);
 
   return (
     <>

@@ -42,7 +42,6 @@ function ButterflyGenerator(camera) {
           ref={butterflyRef}
           key={index}
           handleClick={(event) => {
-            event.defaultPrevented = true;
             handleClick(camera, event, butterflysRequested[index].name);
           }}
           butterflyIndex={index}
