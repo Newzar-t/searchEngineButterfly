@@ -12,6 +12,7 @@ function ButterflyGenerator(camera) {
   const clickedButterfly = useClickedButterfly(
     (state) => state.clickedButterfly,
   );
+  const isClicked = useClickedButterfly((state) => state.isClicked);
   const setClickedButterfly = useClickedButterfly(
     (state) => state.setClickedButterfly,
   );
@@ -19,11 +20,7 @@ function ButterflyGenerator(camera) {
   const handleClick = (camera, event, butterflyID) => {
     event.stopPropagation();
     const target = event.intersections[0].eventObject;
-    if (target.isObject3D === true) {
-      butterflyID = target.butterflyName;
-      setClickedButterfly(target);
-      console.log(clickedButterfly);
-    }
+    setClickedButterfly(target);
   };
 
   const butterflysRequested = useButterflys(

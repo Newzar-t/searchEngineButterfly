@@ -3,11 +3,31 @@ import {
   /*   PresentationControls, */
   useHelper,
 } from "@react-three/drei";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import useClickedButterfly from "./BiomeManager/SaveClickButterlfy";
-
+import * as THREE from "three";
 import { OrbitControls } from "@react-three/drei";
+import gsap from "gsap";
+
+const unfocus = (cam, condition, event) => {
+  if (event.code === "KeyF") {
+    console.log("press f");
+    condition;
+    return;
+  }
+};
+
+const setInitialLook = (cam) => {
+  cam.current.lookAt(0, 0, 0);
+  cam.current.zoom = 1;
+  return;
+};
+
+function makeCameraFollowTarget(cam, currentLookAt) {
+  cam.current.zoom = (currentLookAt.position.z - cam.current.position.z) / 2;
+  cam.current.lookAt(currentLookAt.position);
+}
 
 export default function UserCamera() {
   const controls = useRef();
@@ -15,13 +35,23 @@ export default function UserCamera() {
   const clickedButterfly = useClickedButterfly(
     (state) => state.clickedButterfly,
   );
+  const isClicked = useClickedButterfly((state) => state.isClicked);
+
+  const resetButterfly = useClickedButterfly((state) => state.resetButterfly);
 
   useEffect(() => {
-    const targetPos = clickedButterfly.position;
-    console.log(targetPos);
-  }, [clickedButterfly]);
+    window.addEventListener("keyup", (event) =>
+      unfocus(camera, resetButterfly(), event),
+    );
+  }, []);
 
-  useFrame(() => {});
+  useFrame(({ clock }) => {
+    if (isClicked === true) {
+      makeCameraFollowTarget(camera, clickedButterfly);
+    } else {
+      setInitialLook(camera);
+    }
+  });
 
   return (
     <PerspectiveCamera
