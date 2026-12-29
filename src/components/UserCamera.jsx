@@ -56,12 +56,12 @@ export default function UserCamera() {
   const [isFocus, setIsFocus] = useState(false);
   const [focus, setFocus] = useState();
   const [newFocus, setNewFocus] = useState();
-
   const resetButterfly = useClickedButterfly((state) => state.resetButterfly);
 
   useEffect(() => {
     console.log(isClicked, isFocus);
     setIsFocus(true);
+    setFocus(clickedButterfly);
     window.addEventListener("keyup", (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -71,15 +71,15 @@ export default function UserCamera() {
 
   useEffect(() => {
     setIsFocus(false);
+    resetButterfly();
     return;
   }, [butterflysRequested]);
 
   useFrame(({ clock }) => {
     if (isClicked === true) {
-      setNewFocus(clickedButterfly);
-      makeCameraFollowTarget(camera, controls, newFocus);
+      makeCameraFollowTarget(camera, controls, clickedButterfly);
     }
-    if (isFocus === false) {
+    if (isClicked === false || isFocus === false) {
       camera.current.lookAt(0, 0, 0);
       controls.current.enabled = true;
       return;
