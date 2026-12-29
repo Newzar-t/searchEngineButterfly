@@ -6,6 +6,7 @@ import Grassfield from "../SceneEnvironnement/Grassfield";
 import { useRef, useEffect } from "react";
 import useButterflys from "../Search/GetResults";
 import useClickedButterfly from "./SaveClickButterlfy.jsx";
+import gsap from "gsap";
 
 function ButterflyGenerator(camera) {
   const butterflyRef = useRef();
