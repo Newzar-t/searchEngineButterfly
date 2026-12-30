@@ -81,7 +81,7 @@ function Glow({ color, scale = 0.5, near = -2, far = 1.4 }) {
 export default function ModelButterfly({
   size = 1,
   amount = 50,
-  color = "white",
+  color,
   glow,
   emissive,
   ...props

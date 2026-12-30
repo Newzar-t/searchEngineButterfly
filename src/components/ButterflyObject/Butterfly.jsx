@@ -15,46 +15,39 @@ function wingMovement(obj, mixer) {
 }
 
 function animateMovement(obj, path, time) {
-  const movement = () => {
-    let progression = Math.min(1 - ((time / 10) % 1));
-    let position = path.current.getPointAt(progression);
-    let t = path.current.getTangent(progression).normalize();
-    obj.current.position.copy(position);
-    obj.current.lookAt(position.clone().add(t));
-  };
-  movement();
+  let progression = Math.min(1 - ((time / 10) % 1));
+  let position = path.current.getPointAt(progression);
+  let t = path.current.getTangent(progression).normalize();
+  obj.current.position.copy(position);
+  obj.current.lookAt(position.clone().add(t));
 }
 
 export default function Butterfly({
   handleClick,
   butterflyIndex,
   butterflyName,
+  matColor,
 }) {
   const mixer = new THREE.AnimationMixer();
   const butterflyRef = useRef();
   const curveRef = useRef();
-  const clickedButterfly = useClickedButterfly(
-    (state) => state.clickedButterfly,
-  );
+
 
   useFrame(({ clock }) => {
     const time = clock.elapsedTime;
     mixer.update((1 / 60) * 1.5);
+    wingMovement(butterflyRef, mixer);
     animateMovement(butterflyRef, curveRef, time);
   });
-
-  useEffect(() => {
-    wingMovement(butterflyRef, mixer);
-  }, [clickedButterfly]);
 
   return (
     <>
       <ModelButterfly
         ref={butterflyRef}
         handleClick={handleClick}
-        color="purple"
-        emissive="blue"
-        glow="ivory"
+        color={matColor}
+        emissive="black"
+        glow="black"
         amount={25}
         butterflyName={butterflyName}
       />
@@ -62,7 +55,7 @@ export default function Butterfly({
         ref={curveRef}
         points={trajectories[butterflyIndex]}
         closed={true}
-        args={[{ color: 0xff0000 }]}
+        args={["#ffffff00"]}
       ></catmullRomCurve3>
     </>
   );

@@ -9,41 +9,15 @@ import useClickedButterfly from "./BiomeManager/SaveClickButterlfy";
 import useButterflys from "./Search/GetResults";
 import * as THREE from "three";
 import { OrbitControls } from "@react-three/drei";
-import { Tween } from "@tweenjs/tween.js";
-import gsap from "gsap";
 
-function focusOnTarget(target, lastTarget, condition, cam) {
-  const oldPos = {
-    x: lastTarget.position.x,
-    y: lastTarget.position.y,
-    z: lastTarget.position.z,
-  };
-
-  if (condition) {
-    gsap.fromTo(
-      cam.current.lookAt,
-      {
-        x: oldPos.x,
-        y: oldPos.y,
-        z: oldPos.z,
-      },
-      {
-        x: target.position.x,
-        y: target.position.y,
-        z: target.position.z,
-      },
-    );
-  }
-}
-
-function makeCameraFollowTarget(cam, controls, currentLookAt) {
-  controls.current.enabled = false;
-  cam.current.lookAt(currentLookAt.position);
-}
-
-function switchTarget(lastTarget, newTarget) {}
+import { easing } from "maath";
 
 export default function UserCamera() {
+  const target = new THREE.Object3D();
+  target.position.set(0, 0, 0);
+
+  const [isButterflyChanged, setisButterflyChanged] = useState(false);
+  const [butterflyPos, setButterflyPos] = useState([]);
   const controls = useRef();
   const camera = useRef();
   const butterflysRequested = useButterflys(
@@ -54,33 +28,49 @@ export default function UserCamera() {
   );
   const isClicked = useClickedButterfly((state) => state.isClicked);
   const [isFocus, setIsFocus] = useState(false);
-  const [focus, setFocus] = useState();
-  const [newFocus, setNewFocus] = useState();
   const resetButterfly = useClickedButterfly((state) => state.resetButterfly);
 
   useEffect(() => {
     console.log(isClicked, isFocus);
     setIsFocus(true);
-    setFocus(clickedButterfly);
+    if (isFocus === true && clickedButterfly !== null) {
+      console.log("switch between butterflys");
+      setisButterflyChanged(true);
+    }
+
     window.addEventListener("keyup", (event) => {
       event.preventDefault();
       event.stopPropagation();
       setIsFocus(false);
+      setisButterflyChanged(false);
     });
   }, [clickedButterfly]);
 
   useEffect(() => {
     setIsFocus(false);
+    setisButterflyChanged(false);
     resetButterfly();
     return;
   }, [butterflysRequested]);
 
-  useFrame(({ clock }) => {
-    if (isClicked === true) {
-      makeCameraFollowTarget(camera, controls, clickedButterfly);
+  useFrame((state, delta) => {
+    const step = 0.1;
+    if (clickedButterfly !== null && isButterflyChanged === false) {
+      target.position.copy(clickedButterfly.position);
+
+      controls.current.enabled = false;
+      camera.current.lookAt(target.position);
+      camera.current.zoom = (target.position.z - camera.current.position.z) / 2;
     }
+
+    if (isButterflyChanged === true && isClicked === true) {
+      console.log("new", clickedButterfly);
+      setisButterflyChanged(false);
+    }
+
     if (isClicked === false || isFocus === false) {
       camera.current.lookAt(0, 0, 0);
+      camera.current.zoom = 1;
       controls.current.enabled = true;
       return;
     }
