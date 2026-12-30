@@ -1,6 +1,7 @@
 import { Environment } from "@react-three/drei";
 import GetUserRequest from "../Search/GetUserRequest";
-import { useState, useFrame, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { useFrame } from "@react-three/fiber";
 
 const Europe = 0x78c0e0;
 const Asia = 0x449dd1;
@@ -14,6 +15,8 @@ export default function SceneEnvironment() {
 
   const actualColor = useRef();
 
+  const fogRef = useRef();
+
   const place = GetUserRequest((state) => state.place);
   const family = GetUserRequest((state) => state.family);
   const habitat = GetUserRequest((state) => state.habitat);
@@ -22,17 +25,31 @@ export default function SceneEnvironment() {
     actualColor.current.args = [0xffffff];
   }, []);
 
+  useFrame(({ clock }) => {
+    const time = clock.elapsedTime;
+  });
+
   return (
     <>
-      <color ref={actualColor} attach="background" args={["#5fb0df"]} />
-      <fog attach="fog" color="#3f7cff" near={5} far={50} />
-      <ambientLight intensity={20} color="#ffe293" position={[0, 10, 0]} />
-      <directionalLight intensity={5} color={0xd6b8ff} position={[0, 3, 0]} />
-      <Environment
+      <color ref={actualColor} attach="background" args={["#084a70"]} />
+      <fog ref={fogRef} attach="fog" color="#ff0000" near={5} far={100} />
+      <ambientLight
+        intensity={20}
+        color="#ffd089"
+        position={[0, 10, 0]}
+        castShadow={true}
+      />
+      <directionalLight
+        intensity={5}
+        color={0xd6b8ff}
+        position={[0, 3, 0]}
+        castShadow={true}
+      />
+         <Environment
         preset="forest"
         background={false}
         environmentIntensity={1}
-      />
+      /> 
     </>
   );
 }

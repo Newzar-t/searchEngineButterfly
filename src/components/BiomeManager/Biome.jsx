@@ -81,7 +81,7 @@ function Biome({ camera, butterflyTargetCamera }) {
       <BiomeManager></BiomeManager>
       <ButterflyGenerator ref={butterflyGeneratorRef} camera={camera} />
       <Grassfield ref={groundRef} />
-      {/*       <Model></Model> */}
+{/*             <Model></Model> */}
     </>
   );
 }

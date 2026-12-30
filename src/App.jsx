@@ -1,23 +1,39 @@
 import "./App.css";
 import { Canvas } from "@react-three/fiber";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import useButterflys from "./components/Search/GetResults";
 import Biome from "./components/BiomeManager/Biome";
 import SearchEngine from "./components/Search/SearchEngine";
 import UserCamera from "./components/UserCamera";
 import SceneEnvironment from "./components/SceneEnvironnement/SceneEnvironment";
+import Loading from "./components/OnScreen/Loading";
 
 function App() {
   const cameraRef = useRef();
+  const biomeRef = useRef();
+  const loadingRef = useRef();
+  const [loading, isLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      isLoading(false);
+    }, 4000);
+  }, [biomeRef]);
 
   return (
     <>
-      <SearchEngine />
-      <Canvas gl={{ antialias: true }}>
-        <SceneEnvironment> </SceneEnvironment>
-        <UserCamera ref={cameraRef}></UserCamera>
-        <Biome camera={cameraRef.current} />
-      </Canvas>
+      {loading ? (
+        <Loading ref={loadingRef} />
+      ) : (
+        <>
+          <SearchEngine />
+          <Canvas gl={{ antialias: true }}>
+            <SceneEnvironment> </SceneEnvironment>
+            <UserCamera ref={cameraRef}></UserCamera>
+            <Biome ref={biomeRef} camera={cameraRef.current} />
+          </Canvas>
+        </>
+      )}
     </>
   );
 }
