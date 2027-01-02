@@ -8,6 +8,8 @@ export default function RequestList() {
   const place = GetUserRequest((state) => state.place);
   const habitat = GetUserRequest((state) => state.habitat);
 
+  const [request, isRequest] = useState(false);
+
   const [userRequest, setUserRequest] = useState([]);
 
   const butterflysRequested = useButterflys(
@@ -16,14 +18,25 @@ export default function RequestList() {
 
   useEffect(() => {
     setUserRequest([family, place, habitat]);
-    console.log(userRequest);
+    if (family !== undefined || place !== undefined || habitat !== undefined) {
+      isRequest(true);
+    }
   }, [butterflysRequested]);
   return (
     <section className="results-container">
       <div className="request-container">
-        <h2>Results of</h2>
+        {request ? (
+          <>
+            <h2>{butterflysRequested.length} result(s)</h2>
+            <br></br>
+            <h3>
+              {family} in {place} in {habitat}
+            </h3>
+          </>
+        ) : (
+          <h2></h2>
+        )}
       </div>
-      <div className="request-list-container"></div>
     </section>
   );
 }

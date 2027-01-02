@@ -24,7 +24,7 @@ export default function PopUp() {
   return (
     <section className="pop-up-container">
       <h2>Currently showing</h2>
-      <h3>{info}</h3>
+      <h3 className="butterfly-name">{info}</h3>
     </section>
   );
 }
