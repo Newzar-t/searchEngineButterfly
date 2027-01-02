@@ -4,10 +4,10 @@ import RequestList from "./RequestList";
 
 export default function ScreenDisplay() {
   return (
-    <main className="screen-border">
+    <>
       <SearchEngine />
       <PopUp />
       <RequestList />
-    </main>
+    </>
   );
 }
