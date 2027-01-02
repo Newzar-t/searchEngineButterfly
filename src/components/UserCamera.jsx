@@ -15,9 +15,7 @@ import { easing } from "maath";
 export default function UserCamera() {
   const target = new THREE.Object3D();
   target.position.set(0, 0, 0);
-
   const [isButterflyChanged, setisButterflyChanged] = useState(false);
-  const [butterflyPos, setButterflyPos] = useState([]);
   const controls = useRef();
   const camera = useRef();
   const butterflysRequested = useButterflys(
@@ -43,6 +41,8 @@ export default function UserCamera() {
       event.stopPropagation();
       setIsFocus(false);
       setisButterflyChanged(false);
+      resetButterfly();
+      camera.current.zoom = 1;
     });
   }, [clickedButterfly]);
 

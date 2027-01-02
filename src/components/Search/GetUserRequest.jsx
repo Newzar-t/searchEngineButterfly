@@ -1,9 +1,9 @@
 import { create } from "zustand";
 
 const GetUserRequest = create((set) => ({
-  place: "",
-  family: "",
-  habitat: "",
+  place: undefined,
+  family: undefined,
+  habitat: undefined,
   setPlace: (newRequest) => {
     set((state) => ({ place: newRequest }));
   },

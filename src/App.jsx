@@ -7,6 +7,7 @@ import SearchEngine from "./components/Search/SearchEngine";
 import UserCamera from "./components/UserCamera";
 import SceneEnvironment from "./components/SceneEnvironnement/SceneEnvironment";
 import Loading from "./components/OnScreen/Loading";
+import ScreenDisplay from "./components/OnScreen/ScreenDisplay";
 
 function App() {
   const cameraRef = useRef();
@@ -26,7 +27,7 @@ function App() {
         <Loading ref={loadingRef} />
       ) : (
         <>
-          <SearchEngine />
+          <ScreenDisplay />
           <Canvas gl={{ antialias: true }}>
             <SceneEnvironment> </SceneEnvironment>
             <UserCamera ref={cameraRef}></UserCamera>
